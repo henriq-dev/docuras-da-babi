@@ -1,0 +1,138 @@
+/* ==========================================================================
+   RESPONSIVO.CSS — Doçuras da Babi
+   Media queries para tablet e celular. Carregado por último de propósito:
+   como vem depois dos outros arquivos na cascata do CSS, consegue
+   sobrescrever as regras "padrão desktop" definidas neles.
+   ========================================================================== */
+
+/* ---------- 14) RESPONSIVO ---------- */
+@media (max-width: 1024px) {
+  .hero__grid,
+  .sobre__grid,
+  .contato {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre__figura {
+    order: -1;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .galeria {
+    columns: 3;
+  }
+
+  .passos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rodape__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav {
+    position: fixed;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background-color: var(--cor-fundo);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 24px 24px;
+    box-shadow: var(--sombra-media);
+    transform: translateY(-140%);
+    opacity: 0;
+    transition: transform var(--transicao), opacity var(--transicao);
+  }
+
+  .nav.aberto {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav__lista {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav__link {
+    display: block;
+  }
+
+  .botao-menu-mobile {
+    display: flex;
+  }
+
+  .secao {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .galeria {
+    columns: 2;
+  }
+
+  .passos {
+    grid-template-columns: 1fr;
+  }
+
+  .sabores {
+    grid-template-columns: 1fr;
+  }
+
+  .sabores__grupo--especial {
+    grid-column: span 1;
+  }
+
+  .sobre__destaques {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .campo-linha {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__selo-flutuante {
+    width: 92px;
+    height: 92px;
+    font-size: 0.95rem;
+  }
+
+  .hero__foto-secundaria {
+    width: 88px;
+    height: 88px;
+    left: -4%;
+  }
+
+  /* Alvos de toque maiores no mobile (mínimo recomendado: 44x44px) */
+  .galeria__adicionar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .seletor-quantidade button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .miniatura {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* Espaço extra no formulário para quando o teclado do celular abrir —
+     evita que o campo que está sendo preenchido fique cortado/apertado */
+  .modal__corpo {
+    padding-bottom: 40px;
+  }
+}

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doçuras da Babi | Confeitaria em Porto Velho - RO</title>
+  <meta
+    name="description"
+    content="Bolos de encomenda personalizados e bolo no pote em Porto Velho - RO. Peça pelo WhatsApp e receba um bolo feito com carinho para sua ocasião especial."
+  />
+
+  <!-- Cor da barra de status no Android/Chrome mobile, combinando com a marca -->
+  <meta name="theme-color" content="#a8705a" />
+
+  <!-- 📌 IMPORTANTE: troque "https://seudominio.com" pela URL real do site
+       depois do deploy (Vercel/Netlify), nas 3 tags abaixo (og:url e og:image).
+       Sem isso, o preview do link no WhatsApp/Instagram não vai funcionar. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Doçuras da Babi | Confeitaria em Porto Velho - RO" />
+  <meta
+    property="og:description"
+    content="Bolos de encomenda personalizados e bolo no pote feitos artesanalmente. Peça pelo WhatsApp!"
+  />
+  <meta property="og:url" content="https://seudominio.com/" />
+  <meta property="og:image" content="https://seudominio.com/imagens/logo/logo.webp" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doçuras da Babi | Confeitaria em Porto Velho - RO" />
+  <meta
+    name="twitter:description"
+    content="Bolos de encomenda personalizados e bolo no pote feitos artesanalmente. Peça pelo WhatsApp!"
+  />
+  <meta name="twitter:image" content="https://seudominio.com/imagens/logo/logo.webp" />
+
+  <!-- Tipografia (Google Fonts): Fraunces (títulos), Jost (texto) e Beau Rivage (assinatura/script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Só carregamos os pesos de fonte que o site realmente usa (Fraunces 600
+       para títulos, Jost 400/500/600 para texto) — menos peso = carregamento mais rápido -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Beau+Rivage&family=Fraunces:opsz,wght@9..144,600&family=Jost:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS dividido em 4 arquivos por responsabilidade (mais fácil de navegar
+       e manter do que um arquivo único gigante). A ordem de carregamento
+       importa: base primeiro, responsivo por último (pra conseguir
+       sobrescrever as regras "padrão desktop" dos arquivos anteriores). -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/secoes.css" />
+  <link rel="stylesheet" href="css/interativos.css" />
+  <link rel="stylesheet" href="css/responsivo.css" />
+  <link rel="icon" type="image/webp" href="imagens/logo/logo.webp" />
+
+  <!-- Dados estruturados: ajudam o Google a entender que este é um negócio local
+       (confeitaria), podendo exibir telefone/avaliações direto na busca -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Bakery",
+      "name": "Doçuras da Babi",
+      "image": "https://seudominio.com/imagens/logo/logo.webp",
+      "telephone": "+5569992701228",
+      "priceRange": "R$15 - R$$$",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Porto Velho",
+        "addressRegion": "RO",
+        "addressCountry": "BR"
+      },
+      "sameAs": ["https://instagram.com/docurasdababi1"]
+    }
+  </script>
+</head>
+<body>
+  <!-- Link de acessibilidade: usuários de teclado/leitor de tela podem pular
+       direto pro conteúdo principal, sem precisar passar por todo o menu -->
+  <a href="#conteudo-principal" class="pular-para-conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="#inicio" class="marca">
+        <img src="imagens/logo/logo.webp" alt="Logo Doçuras da Babi" />
+        <span>Doçuras da Babi</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__lista">
+          <li><a href="#inicio" class="nav__link">Início</a></li>
+          <li><a href="#sobre" class="nav__link">Sobre</a></li>
+          <li><a href="#bolos" class="nav__link">Bolos de Encomenda</a></li>
+          <li><a href="#sabores" class="nav__link">Sabores</a></li>
+          <li><a href="#pote" class="nav__link">Bolo no Pote</a></li>
+          <li><a href="#como-pedir" class="nav__link">Como Pedir</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecalho__acoes">
+        <button type="button" class="botao-carrinho" data-abrir-carrinho aria-label="Abrir carrinho de pedidos">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="21" r="1.4" />
+            <circle cx="18" cy="21" r="1.4" />
+            <path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 7H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="badge-carrinho" hidden>0</span>
+        </button>
+
+        <button type="button" class="botao-menu-mobile" aria-label="Abrir menu" aria-expanded="false">
+          <span class="icone-hamburguer">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__conteudo">
+          <span class="eyebrow">Feito com carinho</span>
+          <h1 class="hero__titulo">Doçuras da Babi</h1>
+          <p class="hero__texto">
+            Bolos de encomenda personalizados para cada ocasião e bolo no pote pronto para adoçar o seu dia.
+            Feitos artesanalmente em Porto Velho - RO, com ingredientes selecionados e muito carinho em cada detalhe.
+          </p>
+          <div class="hero__acoes">
+            <a href="#bolos" class="botao botao--primario">Ver Cardápio de Bolos</a>
+            <a
+              href="https://wa.me/5569992701228?text=Ol%C3%A1%2C%20Do%C3%A7uras%20da%20Babi!%20Gostaria%20de%20fazer%20um%20pedido."
+              class="botao botao--whatsapp"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg class="icone" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.55 2 12.04 2zm0 18.2h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.55 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.24-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.24-.85.83-.85 2.03s.87 2.36 1 2.52c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.46-.59 1.66-1.17.21-.57.21-1.06.15-1.16-.06-.11-.22-.17-.47-.29z" />
+              </svg>
+              Peça pelo WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__figura">
+          <div class="hero__moldura">
+            <img src="imagens/produtos/bolo-encomendas/bolo16.webp" alt="Bolo decorado da Doçuras da Babi" />
+          </div>
+          <div class="hero__foto-secundaria">
+            <img src="imagens/produtos/bolo-encomendas/bolo7.webp" alt="Naked cake com morangos da Doçuras da Babi" />
+          </div>
+          <div class="hero__selo-flutuante">encomendas abertas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao">
+      <div class="container sobre__grid">
+        <div class="sobre__figura">
+          <img src="imagens/produtos/bolo-encomendas/bolo36.webp" alt="Bolo elegante feito pela Doçuras da Babi" />
+        </div>
+
+        <div class="sobre__texto">
+          <span class="eyebrow">Nossa história</span>
+          <h2 class="titulo-secao">Doçuras feitas de coração</h2>
+          <p>
+            A Doçuras da Babi nasceu do amor por confeitaria e do desejo de transformar momentos simples em
+            lembranças doces. Cada bolo é feito artesanalmente, com ingredientes selecionados e atenção a cada
+            detalhe — do sabor ao acabamento.
+          </p>
+          <p>
+            Trabalhamos com bolos de encomenda totalmente personalizados para aniversários, mesversários e datas
+            especiais, além do bolo no pote, pronto para matar aquela vontade de doce a qualquer momento.
+          </p>
+
+          <div class="sobre__destaques">
+            <div class="destaque">
+              <strong>+40</strong>
+              <span>modelos de bolos já criados</span>
+            </div>
+            <div class="destaque">
+              <strong>100%</strong>
+              <span>artesanal e sob encomenda</span>
+            </div>
+            <div class="destaque">
+              <strong>Porto Velho</strong>
+              <span>RO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERIA DE BOLOS DE ENCOMENDA ===================== -->
+    <section id="bolos" class="secao secao--blush">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="eyebrow">Cardápio</span>
+          <h2 class="titulo-secao">Bolos de Encomenda</h2>
+          <p>
+            Cada bolo é personalizado sob encomenda — escolha o modelo que mais combina com a sua festa e
+            fale com a gente para combinar tamanho, sabor e valor.
+          </p>
+        </div>
+
+        <div class="filtros"></div>
+
+        <div class="galeria"></div>
+
+        <div class="galeria__acoes">
+          <a
+            href="https://wa.me/5569992701228?text=Ol%C3%A1%2C%20Do%C3%A7uras%20da%20Babi!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20um%20bolo%20de%20encomenda."
+            class="botao botao--whatsapp"
+            target="_blank"
+            rel="noopener"
+          >
+            Solicitar orçamento personalizado
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SABORES ===================== -->
+    <section id="sabores" class="secao">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="eyebrow">Monte seu bolo</span>
+          <h2 class="titulo-secao">Sabores</h2>
+          <p>Escolha a massa e o recheio do seu bolo de encomenda — combine à vontade!</p>
+        </div>
+
+        <div class="sabores"></div>
+      </div>
+    </section>
+
+    <!-- ===================== BOLO NO POTE ===================== -->
+    <section id="pote" class="secao secao--blush">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="eyebrow">Pronta entrega</span>
+          <h2 class="titulo-secao">Bolo no Pote</h2>
+          <p>Prático, delicioso e pronto para adoçar o seu dia. Escolha a quantidade e adicione ao carrinho.</p>
+        </div>
+
+        <div class="potes"></div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO PEDIR ===================== -->
+    <section id="como-pedir" class="secao">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="eyebrow">Passo a passo</span>
+          <h2 class="titulo-secao">Como Pedir</h2>
+        </div>
+
+        <div class="passos">
+          <div class="passo">
+            <div class="passo__numero">1</div>
+            <h3>Escolha seu bolo</h3>
+            <p>Navegue pela galeria de bolos de encomenda ou escolha um bolo no pote.</p>
+          </div>
+          <div class="passo">
+            <div class="passo__numero">2</div>
+            <h3>Adicione ao carrinho</h3>
+            <p>Monte seu pedido com um ou mais itens antes de finalizar.</p>
+          </div>
+          <div class="passo">
+            <div class="passo__numero">3</div>
+            <h3>Preencha seus dados</h3>
+            <p>Informe nome, telefone, endereço e a data desejada para entrega.</p>
+          </div>
+          <div class="passo">
+            <div class="passo__numero">4</div>
+            <h3>Combine pelo WhatsApp</h3>
+            <p>Enviamos o resumo do pedido e fechamos os últimos detalhes com você.</p>
+          </div>
+        </div>
+
+        <!-- Aviso de prazo — bem visível, já que é a dúvida mais comum antes de fechar um pedido -->
+        <div class="aviso-prazo">
+          <span class="aviso-prazo__icone" aria-hidden="true">⏰</span>
+          <p>
+            <strong>Pedimos que as encomendas sejam feitas com pelo menos 3 dias de antecedência.</strong>
+            Em alguns casos pode ser possível um prazo menor — é só chamar no WhatsApp e conferir a disponibilidade.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao secao--blush">
+      <div class="container contato">
+        <div>
+          <span class="eyebrow">Fale com a gente</span>
+          <h2 class="titulo-secao">Contato</h2>
+          <p style="color: var(--cor-texto-suave)">
+            Tire suas dúvidas, peça um orçamento ou acompanhe nossos bolos mais recentes nas redes sociais.
+          </p>
+
+          <div class="contato__lista">
+            <div class="contato__item">
+              <span class="icone">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.55 2 12.04 2z" /></svg>
+              </span>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>(69) 99270-1228</span>
+              </div>
+            </div>
+
+            <div class="contato__item">
+              <span class="icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <div>
+                <strong>Instagram</strong>
+                <span>@docurasdababi1</span>
+              </div>
+            </div>
+
+            <div class="contato__item">
+              <span class="icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              </span>
+              <div>
+                <strong>Atendimento</strong>
+                <span>Porto Velho - RO</span>
+              </div>
+            </div>
+
+            <div class="contato__item">
+              <span class="icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <strong>Horário de funcionamento</strong>
+                <span>Segunda a sábado, das 9h às 18h — domingo fechado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contato__mapa">
+          <iframe
+            title="Localização aproximada — Porto Velho, RO"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-63.95%2C-8.85%2C-63.75%2C-8.70&layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grid">
+        <div>
+          <div class="rodape__marca">
+            <img src="imagens/logo/logo.webp" alt="Logo Doçuras da Babi" />
+            <span>Doçuras da Babi</span>
+          </div>
+          <p>Confeitaria artesanal em Porto Velho - RO. Bolos de encomenda e bolo no pote feitos com carinho.</p>
+        </div>
+
+        <div>
+          <h4>Navegação</h4>
+          <div class="rodape__lista">
+            <a href="#bolos">Bolos de Encomenda</a>
+            <a href="#sabores">Sabores</a>
+            <a href="#pote">Bolo no Pote</a>
+            <a href="#como-pedir">Como Pedir</a>
+            <a href="#contato">Contato</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <div class="rodape__lista">
+            <a href="https://wa.me/5569992701228" target="_blank" rel="noopener">(69) 99270-1228</a>
+            <a href="https://instagram.com/docurasdababi1" target="_blank" rel="noopener">@docurasdababi1</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rodape__base">
+        <p>&copy; <span id="ano-atual"></span> Doçuras da Babi — Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp, sempre visível -->
+  <a
+    href="https://wa.me/5569992701228?text=Ol%C3%A1%2C%20Do%C3%A7uras%20da%20Babi!%20Gostaria%20de%20fazer%20um%20pedido."
+    class="whatsapp-flutuante"
+    target="_blank"
+    rel="noopener"
+    aria-label="Fale conosco pelo WhatsApp"
+  >
+    <svg class="icone" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.55 2 12.04 2zm0 18.2h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.55 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24z" />
+    </svg>
+  </a>
+
+  <!-- ===================== CARRINHO (painel lateral) ===================== -->
+  <div class="sobreposicao"></div>
+
+  <aside class="carrinho" aria-label="Carrinho de pedidos" inert>
+    <div class="carrinho__cabecalho">
+      <h2>Seu Carrinho</h2>
+      <button type="button" class="carrinho__fechar" aria-label="Fechar carrinho">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="carrinho__lista"></div>
+
+    <div class="carrinho__rodape">
+      <div class="carrinho__linha-total">
+        <span>Total</span>
+        <strong class="carrinho__total">R$ 0,00</strong>
+      </div>
+      <p class="carrinho__aviso">
+        Bolos de encomenda entram como solicitação de orçamento — o valor final é combinado pelo WhatsApp.
+      </p>
+      <button type="button" class="botao botao--primario botao--bloco carrinho__finalizar" disabled>
+        Finalizar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== MODAL: FINALIZAR PEDIDO ===================== -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-pedido" inert>
+    <div class="modal__cabecalho">
+      <h2 id="titulo-modal-pedido">Finalizar Pedido</h2>
+      <button type="button" class="modal__fechar" aria-label="Fechar formulário">
+        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal__corpo">
+      <p>Preencha seus dados para enviarmos o resumo do pedido direto para o nosso WhatsApp.</p>
+
+      <form id="formulario-pedido" novalidate>
+        <div class="campo">
+          <label for="campo-nome">Nome completo</label>
+          <input type="text" id="campo-nome" name="nome" placeholder="Seu nome completo" required />
+          <small data-erro-de="nome"></small>
+        </div>
+
+        <div class="campo">
+          <label for="campo-telefone">Telefone (WhatsApp)</label>
+          <input type="tel" id="campo-telefone" name="telefone" placeholder="(69) 90000-0000" required />
+          <small data-erro-de="telefone"></small>
+        </div>
+
+        <div class="campo">
+          <label for="campo-endereco">Endereço de entrega</label>
+          <input type="text" id="campo-endereco" name="endereco" placeholder="Rua, número, bairro" required />
+          <small data-erro-de="endereco"></small>
+        </div>
+
+        <div class="campo-linha">
+          <div class="campo">
+            <label for="campo-cep">CEP</label>
+            <input type="text" id="campo-cep" name="cep" placeholder="76800-000" required />
+            <small data-erro-de="cep"></small>
+          </div>
+
+          <div class="campo">
+            <label for="campo-data">Data desejada</label>
+            <input type="date" id="campo-data" name="data" required />
+            <small data-erro-de="data"></small>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="campo-observacoes">Observações (opcional)</label>
+          <textarea id="campo-observacoes" name="observacoes" placeholder="Ponto de referência, sabor preferido, etc."></textarea>
+        </div>
+
+        <button type="submit" class="botao botao--whatsapp botao--bloco">
+          <svg class="icone" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.33 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96C22 6.46 17.55 2 12.04 2z" />
+          </svg>
+          Enviar Pedido pelo WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== LIGHTBOX (visualizar bolo) ===================== -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada do bolo" inert>
+    <button type="button" class="lightbox__fechar" aria-label="Fechar visualização">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <button type="button" class="lightbox__anterior" aria-label="Imagem anterior">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <img src="" alt="" />
+    <span class="lightbox__legenda"></span>
+    <button type="button" class="lightbox__adicionar botao botao--primario" data-adicionar-lightbox>
+      Adicionar ao Orçamento
+    </button>
+    <button type="button" class="lightbox__proximo" aria-label="Próxima imagem">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Notificação simples (toast). role="status" avisa leitores de tela
+       automaticamente quando o texto muda, sem precisar de foco manual -->
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts: a ordem importa — produtos e carrinho carregam antes do script principal -->
+  <!-- type="module" ativa import/export entre os arquivos — o navegador já
+       cuida da ordem de carregamento sozinho, respeitando os imports de cada um -->
+  <script type="module" src="js/produtos.js"></script>
+  <script type="module" src="js/carrinho.js"></script>
+  <script type="module" src="js/pedido.js"></script>
+  <script type="module" src="js/script.js"></script>
+  <script>
+    document.getElementById("ano-atual").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

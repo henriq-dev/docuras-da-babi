@@ -1,0 +1,369 @@
+/* ==========================================================================
+   INTERATIVOS.CSS — Doçuras da Babi
+   Estilos dos elementos que abrem/fecham dinamicamente via JavaScript:
+   carrinho (drawer lateral), modal de finalização de pedido, lightbox
+   da galeria e a notificação "toast".
+   ========================================================================== */
+
+/* ---------- 12) CARRINHO (drawer) & MODAIS ---------- */
+.sobreposicao {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(61, 43, 35, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicao), visibility var(--transicao);
+  z-index: 200;
+}
+
+.sobreposicao.aberta {
+  opacity: 1;
+  visibility: visible;
+}
+
+.carrinho {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  background-color: var(--cor-fundo);
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--transicao);
+  box-shadow: -12px 0 32px rgba(61, 43, 35, 0.18);
+}
+
+.carrinho.aberto {
+  transform: translateX(0);
+}
+
+.carrinho__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--cor-blush);
+}
+
+.carrinho__cabecalho h2 {
+  font-size: 1.3rem;
+}
+
+.carrinho__fechar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-cobre);
+  transition: background-color var(--transicao);
+}
+
+.carrinho__fechar:hover {
+  background-color: var(--cor-blush-clara);
+}
+
+.carrinho__lista {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.carrinho__vazio {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  padding-top: 60px;
+}
+
+.item-carrinho {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.item-carrinho img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--raio-pequeno);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.item-carrinho__info {
+  flex: 1;
+}
+
+.item-carrinho__info h4 {
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.item-carrinho__info span {
+  font-size: 0.82rem;
+  color: var(--cor-texto-suave);
+}
+
+.item-carrinho__preco {
+  font-size: 0.9rem;
+  color: var(--cor-cobre);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.item-carrinho__remover {
+  color: var(--cor-texto-suave);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  margin-top: 4px;
+}
+
+.item-carrinho__remover:hover {
+  color: var(--cor-cobre);
+}
+
+.carrinho__rodape {
+  padding: 20px 24px 26px;
+  /* soma a margem de segurança do iPhone (barra de gestos) ao padding normal,
+     senão o botão "Finalizar Pedido" fica parcialmente coberto por ela */
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--cor-blush);
+}
+
+.carrinho__linha-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.carrinho__linha-total strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--cor-cobre);
+}
+
+.carrinho__aviso {
+  font-size: 0.78rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 16px;
+}
+
+/* Modal de finalização de pedido */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  width: min(560px, calc(100% - 32px));
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--cor-fundo);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-media);
+  z-index: 220;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
+}
+
+.modal.aberto {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+
+.modal__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px 0;
+}
+
+.modal__cabecalho h2 {
+  font-size: 1.4rem;
+}
+
+.modal__fechar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-cobre);
+}
+
+.modal__fechar:hover {
+  background-color: var(--cor-blush-clara);
+}
+
+.modal__corpo {
+  padding: 20px 28px 28px;
+}
+
+.modal__corpo > p {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+  color: var(--cor-texto);
+  font-weight: 500;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--cor-blush);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-branco);
+  color: var(--cor-texto);
+  transition: border-color var(--transicao);
+  /* 16px é o mínimo pro Safari/iOS não dar zoom automático ao focar o campo */
+  font-size: 16px;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--cor-cobre);
+  outline: none;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.campo small {
+  display: block;
+  color: #b23b3b;
+  font-size: 0.78rem;
+  margin-top: 4px;
+  min-height: 1em;
+}
+
+.campo-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Lightbox de imagens da galeria */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(29, 19, 15, 0.92);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicao), visibility var(--transicao);
+}
+
+.lightbox.aberto {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: min(90vw, 720px);
+  max-height: 82vh;
+  border-radius: var(--raio-pequeno);
+  object-fit: contain;
+}
+
+.lightbox__legenda {
+  position: absolute;
+  bottom: 88px;
+  color: var(--cor-blush-clara);
+  font-family: var(--fonte-script);
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.lightbox__adicionar {
+  position: absolute;
+  bottom: 32px;
+}
+
+.lightbox__fechar,
+.lightbox__anterior,
+.lightbox__proximo {
+  position: absolute;
+  color: var(--cor-branco);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color var(--transicao);
+}
+
+.lightbox__fechar:hover,
+.lightbox__anterior:hover,
+.lightbox__proximo:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.lightbox__fechar {
+  top: 24px;
+  right: 24px;
+}
+
+.lightbox__anterior {
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__proximo {
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Notificação "toast" simples (ex: item adicionado ao carrinho) */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background-color: var(--cor-texto);
+  color: var(--cor-branco);
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: var(--sombra-media);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
+  z-index: 400;
+}
+
+.toast.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+

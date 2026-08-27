@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  📌 IMPORTANTE: troque "https://seudominio.com" pela URL real do site
+  depois do deploy na Vercel/Netlify — mesma URL usada nas meta tags
+  Open Graph do index.html.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://seudominio.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

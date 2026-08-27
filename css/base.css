@@ -1,0 +1,280 @@
+/* ==========================================================================
+   BASE.CSS — Doçuras da Babi
+   Fundação do design: variáveis de cor/tipografia, reset do navegador,
+   estilos base do body/títulos, e os componentes reutilizáveis (botões,
+   selo circular, ícones) usados em várias partes do site.
+   ========================================================================== */
+
+/* ---------- 1) TOKENS (variáveis de design) ---------- */
+/* Paleta extraída diretamente da logo da marca (rose-gold / nude) */
+:root {
+  --cor-fundo: #fffaf7;              /* branco quente, base da página */
+  --cor-blush-clara: #fbe8e2;        /* rosa nude bem claro, para seções alternadas */
+  --cor-blush: #f3c7bc;              /* rosa nude — cor de fundo da logo */
+  --cor-cobre: #a8705a;              /* rose-gold / cobre — cor principal da marca */
+  --cor-cobre-escuro: #8a5843;       /* cobre mais escuro, hover/contraste */
+  --cor-cobre-claro: #c99a85;        /* cobre claro, detalhes e bordas */
+  --cor-texto: #3d2b23;              /* marrom quente escuro (substitui o preto puro) */
+  --cor-texto-suave: #7a6259;        /* marrom acinzentado, texto secundário */
+  --cor-branco: #ffffff;
+  --cor-whatsapp: #3aa757;           /* verde do WhatsApp, discretamente ajustado à paleta */
+
+  /* Tipografia */
+  --fonte-script: "Beau Rivage", cursive;          /* assinatura, ecoa a logo */
+  --fonte-titulo: "Fraunces", serif;               /* títulos, elegante e com personalidade */
+  --fonte-corpo: "Jost", sans-serif;                /* texto corrido, limpo e moderno */
+
+  /* Espaçamento e forma */
+  --raio-card: 18px;
+  --raio-pequeno: 10px;
+  --sombra-suave: 0 8px 24px rgba(61, 43, 35, 0.08);
+  --sombra-media: 0 12px 36px rgba(61, 43, 35, 0.14);
+  --largura-maxima: 1200px;
+  --transicao: 0.3s ease;
+}
+
+/* ---------- 2) RESET básico ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* compensa o header fixo ao usar âncoras */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  /* iOS desenha botões com um estilo nativo próprio; isso garante que
+     nosso CSS (cores, bordas, cantos) sempre prevaleça no Safari */
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  /* mesmo motivo: evita que o Safari/iOS desenhe inputs com sombra
+     interna e cantos próprios, ignorando nosso border-radius */
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+/* Foco visível para acessibilidade (navegação por teclado) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cor-cobre);
+  outline-offset: 2px;
+}
+
+/* ---------- 3) BASE ---------- */
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cor-texto);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Rótulo pequeno acima dos títulos de seção — usa o script para ecoar a logo */
+.eyebrow {
+  font-family: var(--fonte-script);
+  font-size: 1.8rem;
+  color: var(--cor-cobre);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.titulo-secao {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 12px;
+}
+
+.secao {
+  padding-block: 88px;
+}
+
+.secao--blush {
+  background-color: var(--cor-blush-clara);
+}
+
+.cabecalho-secao {
+  text-align: center;
+  max-width: 620px;
+  margin-inline: auto;
+  margin-bottom: 48px;
+}
+
+.cabecalho-secao p {
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- 13) COMPONENTES REUTILIZÁVEIS ---------- */
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao);
+  white-space: nowrap;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+}
+
+.botao--primario {
+  background-color: var(--cor-cobre);
+  color: var(--cor-branco);
+  box-shadow: var(--sombra-suave);
+}
+
+.botao--primario:hover {
+  background-color: var(--cor-cobre-escuro);
+  box-shadow: var(--sombra-media);
+}
+
+.botao--secundario {
+  background-color: transparent;
+  color: var(--cor-cobre);
+  border: 1.5px solid var(--cor-cobre);
+}
+
+.botao--secundario:hover {
+  background-color: var(--cor-blush-clara);
+}
+
+.botao--whatsapp {
+  background-color: var(--cor-whatsapp);
+  color: var(--cor-branco);
+  box-shadow: var(--sombra-suave);
+}
+
+.botao--whatsapp:hover {
+  background-color: #2f8d47;
+  box-shadow: var(--sombra-media);
+}
+
+.botao--bloco {
+  width: 100%;
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Selo circular — elemento de assinatura visual, inspirado no
+   adesivo redondo que a confeitaria já usa nas embalagens */
+.selo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cor-cobre-claro);
+  color: var(--cor-cobre);
+  font-family: var(--fonte-script);
+  font-size: 1rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.selo::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--cor-cobre-claro);
+  border-radius: 50%;
+}
+
+/* Ícone simples via SVG embutido nos botões (definido no HTML) */
+.icone {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Link "pular para o conteúdo": fica fora da tela por padrão e só aparece
+   quando alguém navega até ele pelo teclado (Tab) — ajuda quem usa leitor
+   de tela ou navegação por teclado a não precisar passar pelo menu inteiro */
+.pular-para-conteudo {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 500;
+  background-color: var(--cor-cobre);
+  color: var(--cor-branco);
+  padding: 12px 20px;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.9rem;
+  transition: top var(--transicao);
+}
+
+.pular-para-conteudo:focus {
+  top: 16px;
+}
+

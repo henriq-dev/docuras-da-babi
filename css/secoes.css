@@ -1,0 +1,911 @@
+/* ==========================================================================
+   SECOES.CSS — Doçuras da Babi
+   Estilos específicos de cada seção da página, na ordem em que aparecem:
+   header, hero, sobre, galeria, sabores, bolo no pote, como pedir e
+   contato/footer. Depende das variáveis definidas em base.css.
+   ========================================================================== */
+
+/* ---------- 5) HEADER ---------- */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: rgba(255, 250, 247, 0.92);
+  -webkit-backdrop-filter: blur(8px); /* Safari/iOS precisa do prefixo, senão ignora o blur */
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(168, 112, 90, 0.12);
+  transition: box-shadow var(--transicao);
+}
+
+.cabecalho.rolou {
+  box-shadow: var(--sombra-suave);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.marca img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav__lista {
+  display: flex;
+  gap: 4px;
+}
+
+.nav__link {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.nav__link:hover,
+.nav__link.ativo {
+  background-color: var(--cor-blush);
+  color: var(--cor-cobre-escuro);
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.botao-carrinho {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--cor-blush-clara);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-cobre-escuro);
+  transition: background-color var(--transicao);
+}
+
+.botao-carrinho:hover {
+  background-color: var(--cor-blush);
+}
+
+/* Pulso rápido quando um item "chega" ao carrinho (fim da microanimação) */
+@keyframes pulso-carrinho {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.botao-carrinho--pulso {
+  animation: pulso-carrinho 0.35s ease;
+}
+
+.badge-carrinho {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--cor-cobre);
+  color: var(--cor-branco);
+  font-size: 0.7rem;
+  font-weight: 600;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 4px;
+}
+
+.badge-carrinho[hidden] {
+  display: none;
+}
+
+.botao-menu-mobile {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-cobre-escuro);
+}
+
+/* Ícone de hambúrguer que se transforma em "X" quando o menu abre.
+   As 3 barrinhas são <span> soltos animados via transform/opacity —
+   o estado "aberto" é lido direto do aria-expanded que o JS já controla. */
+.icone-hamburguer {
+  position: relative;
+  width: 22px;
+  height: 16px;
+  display: inline-block;
+}
+
+.icone-hamburguer span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+.icone-hamburguer span:nth-child(1) {
+  top: 0;
+}
+
+.icone-hamburguer span:nth-child(2) {
+  top: 7px;
+}
+
+.icone-hamburguer span:nth-child(3) {
+  top: 14px;
+}
+
+.botao-menu-mobile[aria-expanded="true"] .icone-hamburguer span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.botao-menu-mobile[aria-expanded="true"] .icone-hamburguer span:nth-child(2) {
+  opacity: 0;
+}
+
+.botao-menu-mobile[aria-expanded="true"] .icone-hamburguer span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 6) HERO ---------- */
+.hero {
+  min-height: 92vh; /* fallback pra navegadores sem suporte a dvh */
+  min-height: 92dvh; /* no Safari iOS, dvh já desconta a barra de endereço, evitando "pulos" de layout */
+  display: flex;
+  align-items: center;
+  padding-top: 90px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(243, 199, 188, 0.55), transparent 55%),
+    radial-gradient(circle at 10% 90%, rgba(243, 199, 188, 0.4), transparent 50%),
+    var(--cor-fundo);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.hero__conteudo .eyebrow {
+  font-size: 2.2rem;
+}
+
+.hero__titulo {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin-bottom: 20px;
+}
+
+.hero__texto {
+  color: var(--cor-texto-suave);
+  font-size: 1.08rem;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero__figura {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Forma orgânica atrás da foto principal — foge do "círculo perfeito
+   sobre fundo liso" que é o padrão mais visto em templates prontos */
+.hero__figura::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background-color: rgba(201, 154, 133, 0.55); /* cobre-claro com transparência — contrasta com o fundo rosado sem competir com a foto */
+  border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+  transform: rotate(-6deg);
+  z-index: 0;
+}
+
+.hero__moldura {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--cor-branco);
+  box-shadow: var(--sombra-media);
+}
+
+.hero__moldura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Segunda foto, menor, sobreposta como uma colagem — dá a entender que
+   existem vários modelos, não só o da foto principal */
+.hero__foto-secundaria {
+  position: absolute;
+  bottom: 6%;
+  left: -6%;
+  z-index: 2;
+  width: 132px;
+  height: 132px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 6px solid var(--cor-branco);
+  box-shadow: var(--sombra-media);
+  transform: rotate(-9deg);
+}
+
+.hero__foto-secundaria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__selo-flutuante {
+  position: absolute;
+  top: -10px;
+  right: 6%;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background-color: var(--cor-branco);
+  box-shadow: var(--sombra-media);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--fonte-script);
+  color: var(--cor-cobre);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  padding: 10px;
+  animation: girar-suave 22s linear infinite;
+}
+
+@keyframes girar-suave {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__selo-flutuante {
+    animation: none;
+  }
+}
+
+/* ---------- 7) SOBRE ---------- */
+.sobre__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.sobre__figura {
+  position: relative;
+}
+
+.sobre__figura img {
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-media);
+}
+
+.sobre__texto p {
+  margin-bottom: 16px;
+  color: var(--cor-texto-suave);
+}
+
+.sobre__destaques {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.destaque {
+  text-align: center;
+  padding: 20px 12px;
+  border-radius: var(--raio-card);
+  background-color: var(--cor-blush-clara);
+}
+
+.destaque strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--cor-cobre);
+}
+
+.destaque span {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- 8) GALERIA DE BOLOS ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.filtro {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cor-blush);
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  transition: all var(--transicao);
+}
+
+.filtro:hover {
+  border-color: var(--cor-cobre);
+  color: var(--cor-cobre);
+}
+
+.filtro.ativo {
+  background-color: var(--cor-cobre);
+  border-color: var(--cor-cobre);
+  color: var(--cor-branco);
+}
+
+/* Masonry via CSS Columns: cada foto flui na altura natural dela (sem
+   cortar em quadrado), criando o efeito "Pinterest" de alturas variadas.
+   É só CSS puro, sem nenhuma linha de JavaScript extra pra isso. */
+.galeria {
+  columns: 4;
+  column-gap: 20px;
+}
+
+.galeria__item {
+  position: relative;
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+  break-inside: avoid; /* impede que uma foto seja cortada ao meio entre colunas */
+  margin-bottom: 20px;
+}
+
+.galeria__item:hover {
+  transform: scale(1.03);
+  box-shadow: var(--sombra-media);
+}
+
+.galeria__abrir {
+  display: block;
+  width: 100%;
+}
+
+.galeria__abrir img {
+  width: 100%;
+  height: auto; /* mantém a proporção original da foto — é o que cria o masonry */
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.galeria__item:hover .galeria__abrir img {
+  transform: scale(1.08);
+}
+
+.galeria__adicionar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--cor-cobre);
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sombra-suave);
+  transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+.galeria__adicionar:hover {
+  background-color: var(--cor-cobre);
+  color: var(--cor-branco);
+  transform: scale(1.08);
+}
+
+.galeria__legenda {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 28px 16px 14px;
+  background: linear-gradient(to top, rgba(61, 43, 35, 0.75), transparent);
+  color: var(--cor-branco);
+  font-size: 0.85rem;
+  /* Visível por padrão — importante para telas de toque, que não têm :hover */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Em dispositivos que realmente têm mouse/hover, a legenda some e só
+   aparece ao passar o cursor — um efeito mais discreto na versão desktop */
+@media (hover: hover) {
+  .galeria__legenda {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--transicao), transform var(--transicao);
+  }
+
+  .galeria__item:hover .galeria__legenda {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.galeria__oculto {
+  display: none !important;
+}
+
+.galeria__vazio {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  padding: 40px 0;
+  column-span: all; /* ocupa a largura toda mesmo dentro do layout de colunas */
+}
+
+.galeria__acoes {
+  text-align: center;
+  margin-top: 36px;
+}
+
+/* ---------- 8.5) SABORES ---------- */
+.sabores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sabores__grupo {
+  background-color: var(--cor-branco);
+  border-radius: var(--raio-card);
+  padding: 28px 26px;
+  box-shadow: var(--sombra-suave);
+  height: 100%;
+}
+
+/* O grupo de recheios especiais ocupa 2 colunas no desktop — tem mais
+   itens e um preço extra em cada linha, então precisa de mais espaço */
+.sabores__grupo--especial {
+  grid-column: span 2;
+}
+
+.sabores__titulo {
+  font-size: 1.1rem;
+  color: var(--cor-cobre);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cor-blush);
+}
+
+.sabores__lista li {
+  padding: 8px 0;
+  font-size: 0.95rem;
+}
+
+.sabores__lista--acrescimo li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px dashed var(--cor-blush);
+}
+
+.sabores__lista--acrescimo li:last-child {
+  border-bottom: none;
+}
+
+.sabores__acrescimo {
+  color: var(--cor-cobre);
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+
+.sabores__observacao {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cor-blush);
+  font-size: 0.82rem;
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- 9) BOLO NO POTE ---------- */
+.potes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.card-produto {
+  background-color: var(--cor-branco);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 320px;
+  max-width: 380px;
+}
+
+/* Miniaturas: alternam a foto principal do produto (mesmo sabor, ângulos diferentes) */
+.card-produto__miniaturas {
+  display: flex;
+  gap: 8px;
+  padding: 12px 22px 0;
+}
+
+.miniatura {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--raio-pequeno);
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.65;
+  transition: opacity var(--transicao), border-color var(--transicao);
+  flex-shrink: 0;
+}
+
+.miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.miniatura:hover {
+  opacity: 1;
+}
+
+.miniatura.ativa {
+  opacity: 1;
+  border-color: var(--cor-cobre);
+}
+
+.card-produto:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-media);
+}
+
+.card-produto__imagem {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.card-produto__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-produto__corpo {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-produto__corpo h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.card-produto__corpo p {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.card-produto__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.preco {
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  color: var(--cor-cobre);
+}
+
+/* Seletor de quantidade */
+.seletor-quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--cor-blush);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.seletor-quantidade button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-cobre);
+  font-size: 1.1rem;
+  transition: background-color var(--transicao);
+}
+
+.seletor-quantidade button:hover {
+  background-color: var(--cor-blush-clara);
+}
+
+.seletor-quantidade span {
+  min-width: 26px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ---------- 10) COMO PEDIR ---------- */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.passo {
+  text-align: center;
+  padding: 32px 20px;
+  position: relative;
+}
+
+.passo__numero {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--cor-cobre);
+  color: var(--cor-branco);
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.passo h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.passo p {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
+}
+
+/* Aviso de prazo de encomenda — precisa se destacar visualmente do resto
+   da seção, já que é uma informação prática que evita ida e volta no WhatsApp */
+.aviso-prazo {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 640px;
+  margin: 48px auto 0;
+  padding: 20px 24px;
+  background-color: var(--cor-branco);
+  border: 1.5px solid var(--cor-cobre-claro);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-suave);
+}
+
+.aviso-prazo__icone {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.aviso-prazo p {
+  font-size: 0.92rem;
+  color: var(--cor-texto-suave);
+}
+
+.aviso-prazo strong {
+  color: var(--cor-texto);
+}
+
+/* ---------- 11) CONTATO / FOOTER ---------- */
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.contato__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.contato__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contato__item .icone {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--cor-blush-clara);
+  color: var(--cor-cobre);
+  padding: 10px;
+}
+
+.contato__item strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.contato__item span {
+  color: var(--cor-texto-suave);
+  font-size: 0.88rem;
+}
+
+.contato__mapa {
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  aspect-ratio: 4 / 3;
+}
+
+.contato__mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.rodape {
+  background-color: var(--cor-texto);
+  color: var(--cor-blush-clara);
+  padding-block: 48px 24px;
+}
+
+.rodape__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+
+.rodape__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.rodape__marca img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.rodape p {
+  color: rgba(251, 232, 226, 0.7);
+  font-size: 0.9rem;
+}
+
+.rodape h4 {
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--cor-branco);
+}
+
+.rodape__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rodape__lista a {
+  color: rgba(251, 232, 226, 0.75);
+  font-size: 0.9rem;
+  transition: color var(--transicao);
+}
+
+.rodape__lista a:hover {
+  color: var(--cor-blush);
+}
+
+.rodape__base {
+  border-top: 1px solid rgba(251, 232, 226, 0.15);
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(251, 232, 226, 0.55);
+}
+
+/* Botão flutuante do WhatsApp */
+.whatsapp-flutuante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--cor-whatsapp);
+  color: var(--cor-branco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sombra-media);
+  z-index: 90;
+  transition: transform var(--transicao);
+}
+
+.whatsapp-flutuante:hover {
+  transform: scale(1.08);
+}
+
+.whatsapp-flutuante .icone {
+  width: 28px;
+  height: 28px;
+}
+

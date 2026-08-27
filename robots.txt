@@ -1,0 +1,6 @@
+# Permite que todos os buscadores (Google, Bing, etc.) indexem o site inteiro.
+User-agent: *
+Allow: /
+
+# 📌 Troque pela URL real depois do deploy (mesma do sitemap.xml)
+Sitemap: https://seudominio.com/sitemap.xml
