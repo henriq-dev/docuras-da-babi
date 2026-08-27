@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # 📌 Troque pela URL real depois do deploy (mesma do sitemap.xml)
-Sitemap: https://seudominio.com/sitemap.xml
+Sitemap: https://docuras-da-babi.vercel.app/sitemap.xml

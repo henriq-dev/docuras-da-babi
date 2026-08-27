@@ -120,15 +120,11 @@ Como é um site 100% estático, o deploy é bem direto:
 Depois do deploy, o Vercel te dá **de graça uma URL própria**, algo como
 `docuras-da-babi.vercel.app` — você não precisa comprar domínio pra começar.
 
-### ⚠️ Depois do primeiro deploy, não esqueça:
-Troque `https://seudominio.com` pela URL real que o Vercel gerou (ex:
-`https://docuras-da-babi.vercel.app`) nestes lugares:
-- `index.html` → tags `og:url`, `og:image`, `twitter:image` e o JSON-LD, no `<head>`
-- `sitemap.xml` → tag `<loc>`
-- `robots.txt` → linha `Sitemap:`
-
-Sem isso, o preview do link não aparece corretamente quando alguém
-compartilhar o site no WhatsApp ou Instagram.
+### ✅ Site já publicado
+O projeto já está no ar em **`docuras-da-babi.vercel.app`**, e as URLs de
+compartilhamento (Open Graph/Twitter/JSON-LD, `sitemap.xml` e `robots.txt`)
+já foram atualizadas com esse endereço. Se um dia trocar de domínio, é só
+repetir essa troca nesses mesmos 3 arquivos.
 
 **Netlify:**
 1. Acesse app.netlify.com → "Add new site" → "Deploy manually"
